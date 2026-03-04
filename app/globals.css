@@ -8,15 +8,19 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Inversion trick for pseudo dark mode */
+/* When dark mode is active, invert the entire document */
+html[data-theme="dark"] {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Re-invert images and media so they display correctly */
+html[data-theme="dark"] img,
+html[data-theme="dark"] video,
+html[data-theme="dark"] [style*="background-image"] {
+  filter: invert(1) hue-rotate(180deg);
 }
 
 body {
